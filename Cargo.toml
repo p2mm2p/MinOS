@@ -1,6 +1,17 @@
-[package]
-name = "minos"
+[workspace]
+resolver = "3"
+members = [
+  "crates/minui",
+  "xtask",
+]
+default-members = ["xtask", "crates/minui"]
+
+[workspace.package]
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
+[workspace.lints.rust]
+missing_docs = "warn"
+
+[workspace.dependencies]
+minui = { path = "crates/minui" }
