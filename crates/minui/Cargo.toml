@@ -3,7 +3,8 @@ name = "minui"
 version.workspace = true
 edition.workspace = true
 
-[dependencies]
-
 [lints]
 workspace = true
+
+[dependencies]
+tg5040 = { workspace = true }

@@ -1,0 +1,9 @@
+[package]
+name = "tg5040"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

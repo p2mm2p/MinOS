@@ -5,6 +5,13 @@ version = 4
 [[package]]
 name = "minui"
 version = "0.1.0"
+dependencies = [
+ "tg5040",
+]
+
+[[package]]
+name = "tg5040"
+version = "0.1.0"
 
 [[package]]
 name = "xtask"
