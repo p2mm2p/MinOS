@@ -3,6 +3,7 @@ resolver = "3"
 members = [
   "xtask",
   "crates/minui",
+  "plateforms/macos",
   "plateforms/tg5040",
 ]
 default-members = ["xtask", "crates/minui"]
@@ -16,4 +17,5 @@ missing_docs = "warn"
 
 [workspace.dependencies]
 minui = { path = "crates/minui" }
+macos = { path = "plateforms/macos" }
 tg5040 = { path = "plateforms/tg5040" }
