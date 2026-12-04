@@ -6,6 +6,8 @@ use std::fs;
 use std::io::Result;
 use std::path::Path;
 
+use crate::utils;
+
 /// 在编译前重建 `build/`，并准备 `releases/`。
 ///
 /// 1. 删除旧的 `build/`，避免旧文件混入新产物
@@ -24,36 +26,12 @@ pub(crate) fn setup() -> Result<()> {
     }
 
     let skeleton_dir = Path::new("skeleton");
-    copy_dir_all(skeleton_dir, build_dir)?;
+    utils::copy_dir_all(skeleton_dir, build_dir)?;
 
     remove_keep_files(build_dir)?;
 
     fs::create_dir_all(Path::new("releases"))?;
 
-    Ok(())
-}
-
-/// 将 `from` 中的普通文件和子目录递归复制到 `to`。
-///
-/// 目标目录及其父目录不存在时创建，同名文件会被覆盖。
-///
-/// # Errors
-///
-/// 创建目标目录、读取源目录或复制文件失败时返回 I/O 错误。
-fn copy_dir_all(from: &Path, to: &Path) -> Result<()> {
-    fs::create_dir_all(to)?;
-    for entry in fs::read_dir(from)? {
-        let entry = entry?;
-        let src = entry.path();
-        let file_type = entry.file_type()?;
-
-        let dest = to.join(entry.file_name());
-        if file_type.is_dir() {
-            copy_dir_all(&src, &dest)?;
-        } else if file_type.is_file() {
-            fs::copy(src, &dest)?;
-        }
-    }
     Ok(())
 }
 
